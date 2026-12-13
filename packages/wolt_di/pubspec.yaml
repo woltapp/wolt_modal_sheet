@@ -3,7 +3,9 @@ description: This internal package provides a dependency injection mechanism
   for demo apps.
 
 environment:
-  sdk: '>=3.0.6 <4.0.0'
+  sdk: '>=3.6.0 <4.0.0'
+
+resolution: workspace
 
 dependencies:
   flutter:

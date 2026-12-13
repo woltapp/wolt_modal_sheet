@@ -51,4 +51,26 @@ dev_dependencies:
     sdk: flutter
   # Test lib.
   test: ^1.18.2
-  melos: ^3.1.1
+  melos: ^8.11.0
+
+workspace:
+  - examples/coffee_maker
+  - examples/coffee_maker_navigator_2
+  - examples/coffee_maker_navigator_2/assets
+  - examples/coffee_maker_navigator_2/widgetbook
+  - examples/demo_ui_components
+  - examples/playground
+  - examples/playground_navigator2
+  - packages/wolt_di
+  - packages/wolt_state_management
+
+melos:
+  useRootAsPackage: true
+  repository: https://github.com/woltapp/wolt_modal_sheet
+
+  scripts:
+    analyze:
+      # DCM will handle static analysis
+      exec: dcm analyze .
+    format:
+      exec: dart format --set-exit-if-changed .
