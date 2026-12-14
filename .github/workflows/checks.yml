@@ -27,12 +27,10 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Run Melos bootstrap (Melos is a dev dependency of the workspace)
-      - name: Melos bootstrap
-        run: dart run melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
+        with:
+          melos-version: '^8.11.0'
       # Run flutter analyze for the main package
       - name: Run flutter analyze
         run: flutter analyze
@@ -40,7 +38,7 @@ jobs:
         run: echo $?
       # Run melos analyze to find analzyer issues using DCM.dev for both Flutter and Dart
       - name: Run melos analyze
-        run: dart run melos analyze
+        run: melos analyze
       - name: Check if melos analyze passes
         run: echo $?
 
@@ -56,18 +54,16 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Run Melos bootstrap (Melos is a dev dependency of the workspace)
-      - name: Melos bootstrap
-        run: dart run melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
+        with:
+          melos-version: '^8.11.0'
       # CHeck if there are format issues
       - name: Run dart format
         run: dart format --set-exit-if-changed .
       # Run melos format to find format issues in demos
       - name: Run melos format
-        run: dart run melos format
+        run: melos format
       - name: Check if melos analyze passes
         run: echo $?
 
@@ -83,12 +79,10 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Run Melos bootstrap (Melos is a dev dependency of the workspace)
-      - name: Melos bootstrap
-        run: dart run melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
+        with:
+          melos-version: '^8.11.0'
       - name: Run tests
         run: flutter test
       - name: Check if flutter test passes
