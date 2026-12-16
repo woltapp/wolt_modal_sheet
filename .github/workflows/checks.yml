@@ -27,15 +27,8 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Setup Melos
-      - name: Setup Melos
-        run: dart pub global activate melos
-      # Run Melos bootstrap
-      - name: Melos bootstrap
-        run: melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
       # Run flutter analyze for the main package
       - name: Run flutter analyze
         run: flutter analyze
@@ -59,15 +52,8 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Setup Melos
-      - name: Setup Melos
-        run: dart pub global activate melos
-      # Run Melos bootstrap
-      - name: Melos bootstrap
-        run: melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
       # CHeck if there are format issues
       - name: Run dart format
         run: dart format --set-exit-if-changed .
@@ -89,15 +75,8 @@ jobs:
       # Get Flutter version
       - name: Get Flutter version
         run: flutter --version
-      # Get dependencies
-      - name: Get dependencies
-        run: flutter pub get
-      # Setup Melos
-      - name: Setup Melos
-        run: dart pub global activate melos
-      # Run Melos bootstrap
-      - name: Melos bootstrap
-        run: melos bootstrap
+      # Install Melos and run melos bootstrap (also gets the dependencies)
+      - uses: bluefireteam/melos-action@v3
       - name: Run tests
         run: flutter test
       - name: Check if flutter test passes
